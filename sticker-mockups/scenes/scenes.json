@@ -1,0 +1,192 @@
+{
+  "_comment": "Real photos (1536x2752). surface = measured quad (TL,TR,BR,BL in photo pixels) with its real size in cm; or refQuad+refCm for a flat reference square. offsetCm = sticker centre relative to the plane centre (x right, y down). cylinderRadiusCm wraps the sticker around bottles. shadeOpts tunes scripts/make-shade.mjs. variants swap photo/numbers for given shape/border/size. Real sizes are ESTIMATES: adjust to the actual products.",
+  "scenes": [
+    {
+      "id": "laptop",
+      "label": "Laptop",
+      "file": "laptop.jpg",
+      "shade": "laptop-shade.png",
+      "surface": {
+        "quad": [
+          [
+            234,
+            983
+          ],
+          [
+            1243,
+            1071
+          ],
+          [
+            1257,
+            1873
+          ],
+          [
+            323,
+            1714
+          ]
+        ],
+        "widthCm": 30.4,
+        "heightCm": 23.9
+      },
+      "offsetCm": [
+        0,
+        0
+      ],
+      "shadeOpts": {
+        "sigma": 70,
+        "strength": 0.8,
+        "region": [
+          300,
+          1000,
+          900,
+          700
+        ],
+        "gain": 0.9
+      },
+      "geminiHint": "in the centre of the back of the laptop lid",
+      "referenceObject": "the laptop lid is about 30 cm wide",
+      "variants": [],
+      "shadow": {
+        "offsetCm": [
+          0.02,
+          0.05
+        ],
+        "blurCm": 0.06,
+        "strength": 0.25
+      },
+      "surfaceNote": "Lid edges measured on the photo (top slope 0.0875, left 0.125, right 0.017); bottom edge set to slope 0.17 (variant C, gentler perspective, chosen by eye) since the measured bottom (~0.19-0.20) wraps into the hinge. Height 23.9 cm matches that quad (lid 1.27:1). Back on the uncropped photo (1536x2752): coordinates shifted by the former crop origin (195,465).",
+      "tone": [
+        0.88,
+        0.86,
+        0.83
+      ]
+    },
+    {
+      "id": "bottle",
+      "label": "Water bottle",
+      "file": "bottle-crop.jpg",
+      "shade": "bottle-shade.png",
+      "refCm": 5,
+      "refQuad": [
+        [
+          355.4,
+          730.4
+        ],
+        [
+          599.6,
+          730.4
+        ],
+        [
+          599.6,
+          974.6
+        ],
+        [
+          355.4,
+          974.6
+        ]
+      ],
+      "cylinderRadiusCm": 4.7,
+      "offsetCm": [
+        0,
+        0
+      ],
+      "shadeOpts": {
+        "sigma": 40,
+        "strength": 1.1,
+        "gain": 0.78,
+        "region": [
+          268,
+          403,
+          420,
+          900
+        ]
+      },
+      "geminiHint": "on the front of the grey bottle body, wrapped around its curvature",
+      "referenceObject": "the bottle body is about 7.5 cm in diameter",
+      "variants": [],
+      "cylinderTiltDeg": 4.5,
+      "tiltNote": "Camera elevation ~4.5 deg at the reference centre, +0.6 deg per cm further down (lines nearer the horizon are straighter): a 5 cm sticker gets ~3 deg at its top edge and ~6 deg at its bottom edge. 0 = straight-on. Diameter changed to 9.4 cm (wide-mouth 32-40 oz flask; body is 459 px wide, ~3x as tall as wide), so 48.8 px/cm; tilt slope per cm scaled by the same factor (0.6 -> 0.48) to keep the same curvature in pixels.",
+      "cylinderTiltPerCmDeg": 0.48,
+      "lightNote": "Light comes from the right (photo: ~65 luminance on the left/middle, ~205 at the right rim). shadeOpts.gain<1 darkens the sticker overall. No gloss highlight: it looked like a deformation. (highlight/highlightOpts/highlightStrength are supported if wanted again.)",
+      "shadow": {
+        "offsetCm": [
+          -0.04,
+          0.05
+        ],
+        "blurCm": 0.07,
+        "strength": 0.3
+      },
+      "originalFile": "bottle.jpg",
+      "crop": [
+        292,
+        697,
+        952,
+        1706
+      ]
+    },
+    {
+      "id": "car-window",
+      "label": "Van window",
+      "file": "car4-crop.jpg",
+      "originalFile": "car4.jpg",
+      "crop": [
+        360,
+        40,
+        760,
+        1362
+      ],
+      "shade": "car-window-shade.png",
+      "surface": {
+        "quad": [
+          [
+            180,
+            235
+          ],
+          [
+            760,
+            235
+          ],
+          [
+            760,
+            1058
+          ],
+          [
+            180,
+            1058
+          ]
+        ],
+        "widthCm": 29,
+        "heightCm": 41.15
+      },
+      "surfaceNote": "Frontal view: glass top y=275 and bottom y=1098 (original px) are level, so the plane is front-on. Scale ~20 px/cm from the 32 px rubber seal (~1.6 cm), making the glass ~41 cm tall. The glass's left (rear) edge leans: x = 221.2 - 0.12*y in crop px.",
+      "lowerLeft": {
+        "bottomPx": 1058,
+        "leftX0": 221.2,
+        "leftSlope": -0.12,
+        "marginCm": 2.5
+      },
+      "placeNote": "Sticker sits in the lower rear (left) corner of the glass, 2.5 cm from the bottom edge and from the leaning rear edge.",
+      "shadeOpts": {
+        "sigma": 90,
+        "strength": 0.15,
+        "region": [
+          200,
+          300,
+          500,
+          700
+        ]
+      },
+      "shadow": {
+        "strength": 0
+      },
+      "tone": [
+        0.72,
+        0.68,
+        0.6
+      ],
+      "lightNote": "Dim, warm evening light: van paint ~(92,56,8), so a white sticker should land around (170,160,140).",
+      "geminiHint": "on the outside of the van's side window glass, in the lower rear (left) corner",
+      "referenceObject": "VW bus side window"
+    }
+  ]
+}

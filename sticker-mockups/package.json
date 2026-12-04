@@ -1,0 +1,17 @@
+{
+  "name": "verdeprints-sticker-mockups",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Prototype: put a customer's sticker artwork onto stock scenes (laptop, bottle, car window). Two engines: deterministic compositing and Gemini.",
+  "scripts": {
+    "shade": "node scripts/make-shade.mjs",
+    "scenes": "node scripts/make-placeholder-scenes.mjs",
+    "compare": "node scripts/compare.mjs",
+    "compare:gemini": "node scripts/compare.mjs --gemini"
+  },
+  "dependencies": {
+    "@google/genai": "^2.31.0",
+    "sharp": "^0.34.0"
+  }
+}

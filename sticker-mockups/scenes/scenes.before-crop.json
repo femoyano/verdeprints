@@ -1,0 +1,163 @@
+{
+  "_comment": "Real photos (1536x2752). surface = measured quad (TL,TR,BR,BL in photo pixels) with its real size in cm; or refQuad+refCm for a flat reference square. offsetCm = sticker centre relative to the plane centre (x right, y down). cylinderRadiusCm wraps the sticker around bottles. shadeOpts tunes scripts/make-shade.mjs. variants swap photo/numbers for given shape/border/size. Real sizes are ESTIMATES: adjust to the actual products.",
+  "scenes": [
+    {
+      "id": "laptop",
+      "label": "Laptop",
+      "file": "laptop.jpg",
+      "shade": "laptop-shade.png",
+      "surface": {
+        "quad": [
+          [
+            235,
+            988
+          ],
+          [
+            1240,
+            1082
+          ],
+          [
+            1245,
+            1862
+          ],
+          [
+            318,
+            1678
+          ]
+        ],
+        "widthCm": 30.4,
+        "heightCm": 21.2
+      },
+      "offsetCm": [
+        0,
+        0
+      ],
+      "shadeOpts": {
+        "sigma": 70,
+        "strength": 0.8,
+        "region": [
+          300,
+          1000,
+          900,
+          700
+        ]
+      },
+      "geminiHint": "in the centre of the back of the laptop lid",
+      "referenceObject": "the laptop lid is about 30 cm wide",
+      "variants": [],
+      "shadow": {
+        "offsetCm": [
+          0.02,
+          0.05
+        ],
+        "blurCm": 0.06,
+        "strength": 0.25
+      }
+    },
+    {
+      "id": "bottle",
+      "label": "Water bottle",
+      "file": "bottle.jpg",
+      "shade": "bottle-shade.png",
+      "refCm": 5,
+      "refQuad": [
+        [
+          617,
+          1397
+        ],
+        [
+          922,
+          1397
+        ],
+        [
+          922,
+          1702
+        ],
+        [
+          617,
+          1702
+        ]
+      ],
+      "cylinderRadiusCm": 3.75,
+      "offsetCm": [
+        0,
+        0
+      ],
+      "shadeOpts": {
+        "sigma": 40,
+        "strength": 1.1,
+        "gain": 0.78,
+        "region": [
+          560,
+          1100,
+          420,
+          900
+        ]
+      },
+      "geminiHint": "on the front of the grey bottle body, wrapped around its curvature",
+      "referenceObject": "the bottle body is about 7.5 cm in diameter",
+      "variants": [],
+      "cylinderTiltDeg": 4.5,
+      "tiltNote": "Camera elevation ~4.5 deg at the reference centre, +0.6 deg per cm further down (lines nearer the horizon are straighter): a 5 cm sticker gets ~3 deg at its top edge and ~6 deg at its bottom edge. 0 = straight-on.",
+      "cylinderTiltPerCmDeg": 0.6,
+      "lightNote": "Light comes from the right (photo: ~65 luminance on the left/middle, ~205 at the right rim). shadeOpts.gain<1 darkens the sticker overall. No gloss highlight: it looked like a deformation. (highlight/highlightOpts/highlightStrength are supported if wanted again.)",
+      "shadow": {
+        "offsetCm": [
+          -0.04,
+          0.05
+        ],
+        "blurCm": 0.07,
+        "strength": 0.3
+      }
+    },
+    {
+      "id": "car-window",
+      "label": "Car window",
+      "file": "car.jpg",
+      "shade": "car-window-shade.png",
+      "surface": {
+        "quad": [
+          [
+            -317,
+            247
+          ],
+          [
+            305,
+            277
+          ],
+          [
+            483,
+            853
+          ],
+          [
+            -138,
+            1101
+          ]
+        ],
+        "widthCm": 55,
+        "heightCm": 48
+      },
+      "offsetCm": [
+        17.2,
+        13.7
+      ],
+      "shadeOpts": {
+        "sigma": 90,
+        "strength": 0.4,
+        "region": [
+          0,
+          300,
+          450,
+          700
+        ]
+      },
+      "geminiHint": "in the lower right (rear) corner of the van's rear side window glass, a few centimetres from the rubber seal",
+      "referenceObject": "the side window is about 60 cm wide",
+      "variants": [],
+      "surfaceNote": "Plane from the glass edges: top/bottom rubber edges converge at VP ~(1750,350); side edges lean (right edge dx/dy ~0.31, left ~0.21) so they converge upward (car narrows toward the top). widthCm set so horizontal foreshortening r~0.7 at the sticker position; heightCm 48 is an estimate.",
+      "shadow": {
+        "strength": 0
+      }
+    }
+  ]
+}
