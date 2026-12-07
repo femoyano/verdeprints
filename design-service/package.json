@@ -1,0 +1,25 @@
+{
+  "name": "verdeprints-design-service",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Sticker configurator, design storage and print-PDF generation for verdeprints.com (WooCommerce).",
+  "type": "module",
+  "main": "src/server.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "test": "node --test test/*.test.js"
+  },
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "better-sqlite3": "^13.2.0",
+    "express": "^5.3.0",
+    "multer": "^2.5.0",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.35.6"
+  }
+}
