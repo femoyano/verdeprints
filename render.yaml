@@ -1,0 +1,32 @@
+# Render blueprint: creates the design service with a persistent disk.
+# In Render: New + -> Blueprint -> pick this repository. See docs/DEPLOY.md.
+services:
+  - type: web
+    name: verdeprints-design
+    runtime: node
+    rootDir: design-service
+    buildCommand: npm ci
+    startCommand: npm start
+    plan: 1c-2g              # 1 CPU, 2 GB RAM: PDF generation for large stickers needs the memory. Disks need a paid plan.
+    healthCheckPath: /healthz
+    disk:
+      name: designs
+      mountPath: /var/data
+      sizeGB: 5
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATA_DIR
+        value: /var/data
+      - key: PUBLIC_URL
+        sync: false          # e.g. https://design.verdeprints.com, set in the dashboard
+      - key: SHOP_ORIGINS
+        value: https://verdeprints.com,https://www.verdeprints.com
+      - key: API_KEY
+        generateValue: true
+      - key: SIGNING_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        generateValue: true

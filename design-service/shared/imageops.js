@@ -49,7 +49,7 @@ export function blurF(a, w, h, r) {
  */
 export function edt(src, w, h, wantNearest = false) {
   const INF = 1e20, n = w * h;
-  const d2 = new Float64Array(n);
+  const d2 = new Float32Array(n);
   const nearY = wantNearest ? new Int32Array(n) : null;
   // pass 1: columns
   const f = new Float64Array(Math.max(w, h)), v = new Int32Array(Math.max(w, h)), z = new Float64Array(Math.max(w, h) + 1);

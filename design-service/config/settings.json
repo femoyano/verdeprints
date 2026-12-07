@@ -18,7 +18,7 @@
     "bleedMm": 2,
     "minPpi": 300,
     "maxPpi": 600,
-    "maxPagePixels": 30000000,
+    "maxPagePixels": 16000000,
     "cutLineColorCmyk": [0, 1, 0, 0],
     "cutLineWidthPt": 0.25,
     "cutLineName": "CutContour"
