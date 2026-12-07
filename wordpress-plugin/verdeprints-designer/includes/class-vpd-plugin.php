@@ -66,6 +66,7 @@ class VPD_Plugin {
 		$s = get_option( self::OPTION, array() );
 		return wp_parse_args( is_array( $s ) ? $s : array(), array(
 			'service_url'       => '',
+			'api_url'           => '',
 			'api_key'           => '',
 			'product_id'        => 0,
 			'embed_product_ids' => '',
@@ -94,6 +95,7 @@ class VPD_Plugin {
 		$ids = array_filter( array_map( 'absint', preg_split( '/[\s,]+/', (string) ( $in['embed_product_ids'] ?? '' ) ) ) );
 		return array(
 			'service_url'       => untrailingslashit( esc_url_raw( trim( (string) ( $in['service_url'] ?? '' ) ) ) ),
+			'api_url'           => untrailingslashit( esc_url_raw( trim( (string) ( $in['api_url'] ?? '' ) ) ) ),
 			'api_key'           => sanitize_text_field( (string) ( $in['api_key'] ?? '' ) ),
 			'product_id'        => absint( $in['product_id'] ?? 0 ),
 			'embed_product_ids' => implode( ',', $ids ),
@@ -106,7 +108,7 @@ class VPD_Plugin {
 		$product = $s['product_id'] ? wc_get_product( $s['product_id'] ) : null;
 		$check   = null;
 		if ( $s['service_url'] ) {
-			$r     = wp_remote_get( $s['service_url'] . '/healthz', array( 'timeout' => 8 ) );
+			$r     = wp_remote_get( self::api_base() . '/healthz', array( 'timeout' => 8 ) );
 			$check = ! is_wp_error( $r ) && 200 === wp_remote_retrieve_response_code( $r );
 		}
 		?>
@@ -126,6 +128,9 @@ class VPD_Plugin {
 					<tr><th scope="row"><label for="vpd_url">Design service address</label></th>
 						<td><input id="vpd_url" class="regular-text" type="url" name="<?php echo esc_attr( self::OPTION ); ?>[service_url]" value="<?php echo esc_attr( $s['service_url'] ); ?>" placeholder="https://design.verdeprints.com">
 						<p class="description">The PUBLIC_URL of the design service.</p></td></tr>
+					<tr><th scope="row"><label for="vpd_api">Server-to-server address (optional)</label></th>
+						<td><input id="vpd_api" class="regular-text" type="url" name="<?php echo esc_attr( self::OPTION ); ?>[api_url]" value="<?php echo esc_attr( $s['api_url'] ); ?>" placeholder="leave empty">
+						<p class="description">Only if WordPress must reach the service at a different address than browsers do (for example <code>http://design:3000</code> in the local Docker test). Leave empty on the live site.</p></td></tr>
 					<tr><th scope="row"><label for="vpd_key">API key</label></th>
 						<td><input id="vpd_key" class="regular-text" type="password" autocomplete="new-password" name="<?php echo esc_attr( self::OPTION ); ?>[api_key]" value="<?php echo esc_attr( $s['api_key'] ); ?>">
 						<p class="description">The same value as API_KEY on the design service.</p></td></tr>
@@ -151,6 +156,12 @@ class VPD_Plugin {
 	/**
 	 * Calls the design service. Returns the decoded JSON array, or WP_Error.
 	 */
+	/** Address WordPress uses to call the service (may differ from the browser's address in local setups). */
+	public static function api_base() {
+		$s = self::settings();
+		return $s['api_url'] ? $s['api_url'] : $s['service_url'];
+	}
+
 	public static function api( $method, $path, $body = null ) {
 		$s = self::settings();
 		if ( ! $s['service_url'] || ! $s['api_key'] ) {
@@ -165,7 +176,7 @@ class VPD_Plugin {
 			$args['headers']['Content-Type'] = 'application/json';
 			$args['body']                    = wp_json_encode( $body );
 		}
-		$res = wp_remote_request( $s['service_url'] . $path, $args );
+		$res = wp_remote_request( self::api_base() . $path, $args );
 		if ( is_wp_error( $res ) ) {
 			return $res;
 		}

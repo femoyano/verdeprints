@@ -1,0 +1,76 @@
+# Local test shop: WordPress + WooCommerce + the plugin, next to the design service.
+# Start:  docker compose up        (first start takes a few minutes)
+# Shop:   http://localhost:8080          admin: http://localhost:8080/wp-admin  (admin / admin)
+# Design service: http://localhost:3000  team list: http://localhost:3000/admin (password: admin)
+# Stop:   Ctrl+C, or docker compose down.  Start from scratch: docker compose down -v
+# Everything here is for testing on your own computer only.
+
+name: verdeprints-local
+
+services:
+  design:
+    image: node:22-bookworm-slim
+    working_dir: /app
+    command: sh -c "npm ci --no-audit --no-fund && npm start"
+    environment:
+      PORT: "3000"
+      PUBLIC_URL: http://localhost:3000
+      SHOP_ORIGINS: http://localhost:8080
+      DATA_DIR: /data
+      API_KEY: local-test-key-0123456789
+      SIGNING_SECRET: local-test-signing-0123456789
+      ADMIN_PASSWORD: admin
+    volumes:
+      - ../design-service:/app
+      - design_node_modules:/app/node_modules
+      - design_data:/data
+    ports:
+      - "3000:3000"
+
+  db:
+    image: mariadb:11
+    environment:
+      MARIADB_DATABASE: wordpress
+      MARIADB_USER: wordpress
+      MARIADB_PASSWORD: wordpress
+      MARIADB_ROOT_PASSWORD: root
+    volumes:
+      - db_data:/var/lib/mysql
+
+  wordpress:
+    image: wordpress:php8.3-apache
+    depends_on: [db]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+    volumes:
+      - wp_data:/var/www/html
+      - ../wordpress-plugin/verdeprints-designer:/var/www/html/wp-content/plugins/verdeprints-designer
+    ports:
+      - "8080:80"
+
+  # one-time setup: installs WordPress and WooCommerce, creates the test products, configures the plugin
+  setup:
+    image: wordpress:cli
+    depends_on: [wordpress]
+    user: "33:33"
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wordpress
+      WORDPRESS_DB_PASSWORD: wordpress
+      WORDPRESS_DB_NAME: wordpress
+      WP_CLI_CACHE_DIR: /tmp/wp-cli-cache
+    volumes:
+      - wp_data:/var/www/html
+      - ../wordpress-plugin/verdeprints-designer:/var/www/html/wp-content/plugins/verdeprints-designer
+      - ./setup.sh:/setup.sh:ro
+    command: sh /setup.sh
+    restart: "no"
+
+volumes:
+  design_node_modules:
+  design_data:
+  db_data:
+  wp_data:
