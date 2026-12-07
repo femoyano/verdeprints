@@ -31,7 +31,7 @@
 5. **Position**: zoom and move for square/round [F11, F12]. The preview shows the dashed cut line.
 6. **Print quality** is recalculated live [F07, F08, F13]. Below 300 DPI a warning appears, but ordering stays possible [F10, F14].
 7. **Quantity** (packs of 100 to 2500) and price.
-8. **Proof**: the server-made proof with cut line, size, border, quantity, price; the low-DPI warning is repeated [F14A]. The customer ticks "print it like this" and adds it to the cart.
+8. **Proof**: the server-made proof with cut line, size, border, quantity, price; the low-DPI warning is repeated [F14A]. The customer ticks "print it like this" and adds it to the cart. They stay on the page and choose "Design more stickers" (image and options are kept) or "Go to cart".
 9. The warning is shown again in the cart and right before payment [F14A], and in the order emails if it still applied [F14B, F23].
 
 Die-cut needs a clear outline: a transparent PNG, or a plain single-colour background that can be removed. If neither works, the page says so and asks for square/round instead (the brief left this open [F05B]).

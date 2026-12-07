@@ -58,6 +58,7 @@ class FakeProduct { public $price; function get_id() { return 42; } function is_
 class FakeCart {
 	public $items = array();
 	function get_cart() { return $this->items; }
+	function get_cart_contents_count() { return array_sum( array_column( $this->items, 'quantity' ) ); }
 	function add_to_cart( $pid, $qty, $vid, $var, $data ) { $k = md5( json_encode( $data ) ); $this->items[ $k ] = $data + array( 'data' => new FakeProduct(), 'quantity' => $qty ); return $k; }
 }
 $GLOBALS['cart'] = new FakeCart();
@@ -98,7 +99,7 @@ check( 'wrong token refused', $GLOBALS['out']['success'] === false );
 // 2. add to cart with the right token
 $_POST = array( 'designId' => $DESIGN, 'token' => $TOKEN );
 try { $plugin->ajax_add_to_cart(); } catch ( StopJson $e ) {}
-check( 'design added to cart', $GLOBALS['out']['success'] === true && count( $GLOBALS['cart']->items ) === 1 );
+check( 'design added to cart (cart count returned, no redirect)', $GLOBALS['out']['success'] === true && count( $GLOBALS['cart']->items ) === 1 && 1 === $GLOBALS['out']['data']['count'] );
 $item = array_values( $GLOBALS['cart']->items )[0];
 
 // 3. adding the same design again doesn't duplicate it

@@ -220,6 +220,7 @@ class VPD_Plugin {
 			'serviceOrigin' => wp_parse_url( $s['service_url'], PHP_URL_SCHEME ) . '://' . wp_parse_url( $s['service_url'], PHP_URL_HOST ) . ( wp_parse_url( $s['service_url'], PHP_URL_PORT ) ? ':' . wp_parse_url( $s['service_url'], PHP_URL_PORT ) : '' ),
 			'addUrl'        => WC_AJAX::get_endpoint( 'vpd_add_to_cart' ),
 			'nonce'         => wp_create_nonce( self::NONCE ),
+			'cartUrl'       => wc_get_cart_url(),
 		) );
 		$src = $s['service_url'] . '/configurator/';
 		return '<div class="vpd-designer" style="width:100%;clear:both">'
@@ -246,7 +247,7 @@ class VPD_Plugin {
 		}
 		foreach ( WC()->cart->get_cart() as $existing ) {
 			if ( ( $existing[ self::CART_KEY ]['id'] ?? '' ) === $design['id'] ) {
-				wp_send_json_success( array( 'cartUrl' => wc_get_cart_url() ) ); // already in the cart
+				wp_send_json_success( array( 'cartUrl' => wc_get_cart_url(), 'count' => WC()->cart->get_cart_contents_count(), 'already' => true ) );
 			}
 		}
 		$product_id = (int) self::settings()['product_id'];
@@ -271,7 +272,7 @@ class VPD_Plugin {
 			$msg = $notices ? wp_strip_all_tags( is_array( $notices[0] ) ? $notices[0]['notice'] : $notices[0] ) : 'The design could not be added to the cart.';
 			wp_send_json_error( array( 'message' => $msg ), 400 );
 		}
-		wp_send_json_success( array( 'cartUrl' => wc_get_cart_url() ) );
+		wp_send_json_success( array( 'cartUrl' => wc_get_cart_url(), 'count' => WC()->cart->get_cart_contents_count() ) );
 	}
 
 	/** The cart product can only be added through the configurator. */

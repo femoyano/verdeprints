@@ -127,10 +127,13 @@ export function findCut(img) {
     for (let y = 1; y < h - 1; y++) border.push(y * w, y * w + w - 1);
     const bg = ch.map((a) => { const vals = border.map((i) => a[i]).sort((p, q) => p - q); return vals[vals.length >> 1]; });
     const dist = (i) => Math.abs(ch[0][i] - bg[0]) + Math.abs(ch[1][i] - bg[1]) + Math.abs(ch[2][i] - bg[2]);
-    const bd = border.map(dist), mean = bd.reduce((s, v) => s + v, 0) / bd.length;
-    const sd = Math.sqrt(bd.reduce((s, v) => s + (v - mean) ** 2, 0) / bd.length);
-    const plain = bd.filter((v) => v < 30).length / bd.length;
-    if (plain < 0.85) return null;
+    // The design may touch the image edge (a figure cut off at the bottom, say), so
+    // only part of the border has to be background. Noise is measured on that part.
+    const bd = border.map(dist), bgPx = bd.filter((v) => v < 30);
+    const plain = bgPx.length / bd.length;
+    if (plain < 0.5) return null;
+    const mean = bgPx.reduce((s, v) => s + v, 0) / bgPx.length;
+    const sd = Math.sqrt(bgPx.reduce((s, v) => s + (v - mean) ** 2, 0) / bgPx.length);
     const thr = Math.min(60, Math.max(8, mean + 3 * sd + 4));
     const outside = floodFromBorder(w, h, (i) => dist(i) < thr);
     for (let i = 0; i < n; i++) mask[i] = outside[i] ? 0 : 255;

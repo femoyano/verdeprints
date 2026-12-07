@@ -439,7 +439,9 @@ function showProof(d) {
   w.hidden = !s.lowDpi;   // F14A: repeat the warning before payment
   w.textContent = s.lowDpi ? `Print quality may be at risk: ${s.dpi} DPI at this size (${CFG.minDpi} recommended). If you continue, we print your file as it is.` : "";
   $("proofOk").checked = false; $("addToCart").disabled = true;
-  $("proofSaved").hidden = true;
+  $("proofSaved").hidden = true; $("proofSaved").className = "notice ok";
+  $("proofActions").hidden = false; $("addedActions").hidden = true;
+  $("proofOk").disabled = false; $("addToCart").textContent = "Add to cart";
   $("proofDialog").showModal();
 }
 $("proofOk").onchange = (e) => { $("addToCart").disabled = !e.target.checked; };
@@ -457,11 +459,27 @@ $("addToCart").onclick = () => {
 };
 window.addEventListener("message", (e) => {
   if (e.source !== window.parent || !e.data || typeof e.data !== "object") return;
+  if (e.data.type === "vp:cart-added") {
+    // stay on the page: the shopper can design another sticker or go to the cart
+    const n = $("proofSaved"); n.hidden = false; n.className = "notice ok";
+    n.textContent = `Added to your cart${e.data.count ? ` (${e.data.count} ${e.data.count === 1 ? "item" : "items"} in the cart)` : ""}.`;
+    $("proofOk").disabled = true;
+    $("proofActions").hidden = true; $("addedActions").hidden = false;
+    $("goToCart").focus();
+  }
   if (e.data.type === "vp:cart-error") {
     $("addToCart").textContent = "Add to cart"; $("addToCart").disabled = false;
     const n = $("proofSaved"); n.hidden = false; n.className = "notice error"; n.textContent = e.data.message || "The design could not be added to the cart.";
   }
 });
+
+$("goToCart").onclick = () => window.parent.postMessage({ type: "vp:go-to-cart" }, "*");
+$("designAnother").onclick = () => {
+  // keeps the current image and options, so a second size or shape is one click away
+  saved = null;
+  $("proofDialog").close();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+};
 
 /* keep the iframe as tall as the page */
 if (embedded) {

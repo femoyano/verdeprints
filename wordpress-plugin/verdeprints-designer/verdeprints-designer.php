@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       verdeprints Sticker Designer
  * Description:       Puts the verdeprints sticker configurator on a WooCommerce product page, adds each confirmed design to the cart at its pack price, and links the print PDF to the order once it is paid.
- * Version:           0.1.0
+ * Version:           0.1.1
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Author:            verdeprints
@@ -21,7 +21,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'VPD_VERSION', '0.1.0' );
+define( 'VPD_VERSION', '0.1.1' );
 define( 'VPD_FILE', __FILE__ );
 define( 'VPD_DIR', plugin_dir_path( __FILE__ ) );
 

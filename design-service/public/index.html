@@ -104,9 +104,13 @@
     <p class="notice warn" id="proofWarn" hidden></p>
     <label class="confirm"><input type="checkbox" id="proofOk"> <span>I've checked the design, size, border and cut line (dashed). Print it like this.</span></label>
     <p class="notice ok" id="proofSaved" hidden></p>
-    <div class="actions">
+    <div class="actions" id="proofActions">
       <button class="secondary" value="cancel" type="submit">Back to editing</button>
       <button class="primary" type="button" id="addToCart" disabled>Add to cart</button>
+    </div>
+    <div class="actions" id="addedActions" hidden>
+      <button class="secondary" type="button" id="designAnother">Design more stickers</button>
+      <button class="primary" type="button" id="goToCart">Go to cart</button>
     </div>
   </form>
 </dialog>
