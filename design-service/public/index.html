@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Design your BioStickers · verdeprints</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@500;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">verdeprints · BioStickers</div>
+    <h1>Design your BioStickers</h1>
+    <p>Upload your design, choose shape, size, border and quantity, and see it on a laptop, a water bottle and a van window before you order.</p>
+  </header>
+
+  <div class="layout">
+    <section class="controls" aria-label="Sticker options">
+      <!-- F01 Upload design -->
+      <div class="group">
+        <div class="label">1 · Your design</div>
+        <label class="drop" id="drop" for="file">
+          <img class="thumb" id="thumb" alt="">
+          <div><strong id="artName">Choose an image</strong><span id="dropHint">Click or drop a PNG, JPG or WebP</span></div>
+          <input type="file" id="file" accept="image/png,image/jpeg,image/webp">
+        </label>
+        <p class="notice error" id="uploadError" role="alert" hidden></p>
+        <div class="samples" id="samples">Or try a sample:
+          <button class="link" type="button" id="sample1">Explore More</button>
+          <button class="link" type="button" id="sample2">Mountains</button>
+        </div>
+      </div>
+
+      <!-- F04 Shape, F04A corners -->
+      <div class="group">
+        <div class="label" id="shapeLabel">2 · Shape</div>
+        <div class="seg three" role="group" aria-labelledby="shapeLabel" id="shapes"></div>
+        <div class="seg two" role="group" aria-label="Corners" id="corners" hidden></div>
+      </div>
+
+      <!-- F06 Size -->
+      <div class="group">
+        <div class="label" id="sizeLabel">3 · Size (inches, width × height, border included)</div>
+        <p class="hint" id="sizeHint" hidden>Die-cut keeps your design's proportions, so it fills the size in one direction. The small line under each size shows what you get.</p>
+        <div class="grid3" role="group" aria-labelledby="sizeLabel" id="sizes"></div>
+        <button class="opt" type="button" id="rotate" aria-pressed="false">Rotate 90°</button>
+      </div>
+
+      <!-- F18 White border -->
+      <div class="group">
+        <div class="label" id="borderLabel">4 · White border</div>
+        <div class="seg two" role="group" aria-labelledby="borderLabel" id="borders"></div>
+      </div>
+
+      <!-- F11/F12 Zoom and move, F07/F08/F10/F13/F14 resolution -->
+      <div class="group">
+        <div class="label">5 · Position</div>
+        <div class="preview" id="previewBox"><canvas id="flat" width="10" height="10" tabindex="0" aria-label="Sticker preview with the cut line. Drag, or use the arrow keys, to move the design."></canvas></div>
+        <div id="framing" hidden>
+          <div class="framing">
+            <label for="zoom">Zoom</label>
+            <input type="range" id="zoom" min="1" max="4" step="0.01" value="1">
+            <button class="opt" type="button" id="resetView">Reset</button>
+          </div>
+          <p class="hint">Drag the design (or pinch and scroll) to move and zoom it inside the shape.</p>
+        </div>
+        <p class="hint" id="noFraming" hidden>Zoom and move are for square and round stickers. A die-cut follows your design's own outline.</p>
+        <p class="hint" id="cutNote"></p>
+        <p class="notice" id="quality" role="status" hidden></p>
+      </div>
+
+      <!-- Quantity and price (correction 2.11) -->
+      <div class="group">
+        <div class="label" id="packLabel">6 · Quantity</div>
+        <div class="grid3" role="group" aria-labelledby="packLabel" id="packs"></div>
+        <div class="price" aria-live="polite"><strong id="price">–</strong><span id="unitPrice"></span></div>
+      </div>
+
+      <p class="notice error" id="blockNote" role="alert" hidden></p>
+      <button class="primary" type="button" id="review" disabled>Review proof</button>
+    </section>
+
+    <section aria-label="Mockups">
+      <p class="status" id="status" aria-live="polite">Loading…</p>
+      <div class="results" id="results"></div>
+    </section>
+  </div>
+
+  <footer>
+    <div>Sizes are real: a 2 × 2 in sticker is about 5 cm on every scene. The dashed line on the preview is where the sticker will be cut.</div>
+    <div>Die-cut follows the transparency of a PNG. For JPGs it removes a plain, single-colour background automatically.</div>
+  </footer>
+</div>
+
+<!-- Proof (correction 2.12) -->
+<dialog id="proofDialog" aria-labelledby="proofTitle">
+  <form class="proof" method="dialog" id="proofForm">
+    <h2 id="proofTitle">Check your proof</h2>
+    <div class="art"><img id="proofImg" alt="Proof of your sticker with the cut line"></div>
+    <dl id="proofFacts"></dl>
+    <p class="notice warn" id="proofWarn" hidden></p>
+    <label class="confirm"><input type="checkbox" id="proofOk"> <span>I've checked the design, size, border and cut line (dashed). Print it like this.</span></label>
+    <p class="notice ok" id="proofSaved" hidden></p>
+    <div class="actions">
+      <button class="secondary" value="cancel" type="submit">Back to editing</button>
+      <button class="primary" type="button" id="addToCart" disabled>Add to cart</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
