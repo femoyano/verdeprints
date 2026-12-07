@@ -2,6 +2,8 @@
 # Sets up the local test shop. Safe to run again: it skips what already exists.
 set -e
 cd /var/www/html
+# WooCommerce needs more memory than PHP's default 128 MB when run from the command line
+wp() { php -d memory_limit=1024M /usr/local/bin/wp "$@"; }
 echo "setup: waiting for WordPress files and the database..."
 until [ -f wp-config.php ]; do sleep 2; done
 until wp db query "SELECT 1" >/dev/null 2>&1; do sleep 2; done
