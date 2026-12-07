@@ -53,7 +53,7 @@ The first start downloads WordPress, WooCommerce and the service's components, s
 ```
 ==============================================================
  Local test shop is ready.
- Product page:  http://localhost:8080/?product=biostickers
+ Configurator in the shop:  http://localhost:8080/?page_id=...
  ...
 ==============================================================
 ```
@@ -64,14 +64,14 @@ Open these in your browser:
 
 | What | Address | Login |
 |---|---|---|
-| The product page with the configurator | the "Product page" address from the box | none |
+| The configurator inside the shop | the "Configurator in the shop" address from the box | none |
 | Shop admin (orders, plugin settings) | <http://localhost:8080/wp-admin> | `admin` / `admin` |
 | Design service alone | <http://localhost:3000> | none |
 | Team list of designs | <http://localhost:3000/admin> | any user name, password `admin` |
 
 Things to try:
 
-1. On the product page, upload your own image (the sample can't be ordered), choose options, click **Review proof**, tick the box and **Add to cart**.
+1. On the "Design your stickers" page of the shop (not on localhost:3000, which is the service alone and has no cart), upload your own image (the sample can't be ordered), choose options, click **Review proof**, tick the box and **Add to cart**.
 2. In the cart you should see the proof picture, the options and the price. Go to checkout and pay with **Test payment (cash on delivery)**. Any name and address will do.
 3. In the shop admin, **WooCommerce → Orders**, open the order. Under the sticker line: **Print PDF**, **Original artwork**, **Preflight report**.
 4. Try a small image at a big size to see the print-quality warning, and a photo with a busy background as die-cut.

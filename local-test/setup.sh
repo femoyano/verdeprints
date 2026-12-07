@@ -40,11 +40,17 @@ if ! wp option get vpd_settings >/dev/null 2>&1; then
   wp option update vpd_settings "{\"service_url\":\"http://localhost:3000\",\"api_url\":\"http://design:3000\",\"api_key\":\"local-test-key-0123456789\",\"product_id\":$CART_ID,\"embed_product_ids\":\"$PAGE_ID\",\"iframe_height\":1400}" --format=json
 fi
 
-PAGE_ID=$(wp option pluck vpd_settings embed_product_ids)
+# a plain page with the configurator: works with every theme (block themes skip the classic product-page hooks)
+DESIGN_PAGE=$(wp post list --post_type=page --name=design-your-stickers --field=ID)
+if [ -z "$DESIGN_PAGE" ]; then
+  DESIGN_PAGE=$(wp post create --post_type=page --post_title="Design your stickers" --post_name=design-your-stickers \
+    --post_content='[verdeprints_designer]' --post_status=publish --porcelain)
+fi
+
 echo ""
 echo "=============================================================="
 echo " Local test shop is ready."
-echo " Product page:  $(wp eval "echo get_permalink($PAGE_ID);")"
+echo " Configurator in the shop:  $(wp eval "echo get_permalink($DESIGN_PAGE);")"
 echo " Shop admin:    http://localhost:8080/wp-admin   (admin / admin)"
 echo " Design admin:  http://localhost:3000/admin      (password: admin)"
 echo "=============================================================="
