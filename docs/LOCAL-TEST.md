@@ -6,7 +6,15 @@ This starts, on your computer only, a small test shop (WordPress + WooCommerce +
 
 Docker runs the shop and the service in self-contained boxes, so you don't have to install WordPress, a database or Node.js yourself.
 
-On Ubuntu, Debian or Linux Mint, open a terminal and run:
+On Arch-based systems (CachyOS, EndeavourOS, Manjaro, Arch), open a terminal and run:
+
+```bash
+sudo pacman -S docker docker-compose docker-buildx
+sudo systemctl enable --now docker
+sudo usermod -aG docker $USER
+```
+
+On Ubuntu, Debian or Linux Mint instead:
 
 ```bash
 sudo apt update
@@ -14,7 +22,7 @@ sudo apt install docker.io docker-compose-v2
 sudo usermod -aG docker $USER
 ```
 
-Then **log out and log back in** (so the last line takes effect). Check it works:
+Ubuntu/Debian start Docker automatically. Then **log out and log back in** (so the `usermod` line takes effect). Check it works:
 
 ```bash
 docker run --rm hello-world
